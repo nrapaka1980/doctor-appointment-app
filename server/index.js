@@ -15,6 +15,10 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 const distPath = path.join(__dirname, '..', 'dist');
 
+// Render terminates TLS and proxies requests to this process, so trust its
+// X-Forwarded-* headers for the real client IP/protocol.
+app.set('trust proxy', 1);
+
 // Better Auth needs the raw request body, so its handler must be mounted
 // before express.json() runs.
 app.all('/api/auth/*splat', toNodeHandler(auth));

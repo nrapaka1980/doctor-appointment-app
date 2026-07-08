@@ -16,4 +16,13 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  // Render (and most PaaS hosts) sit behind a reverse proxy, so the real
+  // client IP arrives via X-Forwarded-For rather than the socket address.
+  // Without this, Better Auth can't tell users apart for rate limiting and
+  // falls back to one shared bucket for everyone.
+  advanced: {
+    ipAddress: {
+      ipAddressHeaders: ['x-forwarded-for'],
+    },
+  },
 });
